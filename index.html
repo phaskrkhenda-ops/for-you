@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>มีคำถามสำคัญ ❤️</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, -apple-system, "Noto Sans Thai", sans-serif;
+      background: linear-gradient(160deg, #ffe5ec, #ffc2d1);
+      overflow: hidden;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: #fff;
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(190, 24, 93, 0.16);
+      position: relative;
+    }
+    h1 { margin: 0 0 10px; font-size: 1.5rem; color: #881337; }
+    p { margin: 0 0 28px; color: #9f1239; font-size: 1rem; }
+    .arena {
+      position: relative;
+      height: 140px;
+      width: 100%;
+    }
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+      touch-action: manipulation;
+    }
+    #yesBtn {
+      background: #e11d48;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.3);
+    }
+    #noBtn {
+      position: absolute;
+      right: 12px;
+      top: 0;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .result {
+      display: none;
+      margin-top: 12px;
+      font-size: 1.15rem;
+      color: #be123c;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <h1>เป็นแฟนกับ Radioman มั้ยครับ? ❤️</h1>
+    <p>ลองกดปุ่มฝั่งขวาดูสิ... ถ้ากดทันนะ 😉</p>
+    <div class="arena" id="arena">
+      <button id="yesBtn">ตกลง 💖</button>
+      <button id="noBtn">ไม่</button>
+    </div>
+    <div class="result" id="result">
+      เย้!! จับมือกันแล้วนะ 🥰<br />ขอบคุณที่ให้โอกาสครับ
+    </div>
+  </div>
+
+  <script>
+    const arena = document.getElementById("arena");
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const result = document.getElementById("result");
+    let yesScale = 1;
+
+    function moveNo(e) {
+      if (e) e.preventDefault();
+      const maxX = Math.max(0, arena.clientWidth - noBtn.offsetWidth);
+      const maxY = Math.max(0, arena.clientHeight - noBtn.offsetHeight);
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+      noBtn.style.right = "auto";
+
+      yesScale = Math.min(1.45, yesScale + 0.08);
+      yesBtn.style.transform = `scale(${yesScale})`;
+    }
+
+    noBtn.addEventListener("pointerenter", moveNo);
+    noBtn.addEventListener("touchstart", moveNo, { passive: false });
+    noBtn.addEventListener("click", moveNo);
+
+    yesBtn.addEventListener("click", () => {
+      arena.style.display = "none";
+      document.querySelector("#card p").textContent = "แคปหน้าจอส่งกลับมาได้เลยนะ";
+      result.style.display = "block";
+    });
+  </script>
+</body>
+</html>
